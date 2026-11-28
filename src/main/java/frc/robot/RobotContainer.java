@@ -91,6 +91,8 @@ public class RobotContainer {
         RobotModeTriggers.disabled().whileTrue(
             drivetrain.applyRequest(() -> idle).ignoringDisable(true)
         );
+
+        joystick.create().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric)); //重設姿態
         drivetrain.registerTelemetry(logger::telemeterize);
 
         // 進入手動 (teleop) 時，把自動模式留下的燈效關掉
