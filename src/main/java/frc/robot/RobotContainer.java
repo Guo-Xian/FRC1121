@@ -10,6 +10,7 @@ import java.util.function.Supplier;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.signals.AnimationDirectionValue;
+import com.ctre.phoenix6.signals.Led1OffColorValue;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -98,6 +99,7 @@ public class RobotContainer {
         // 進入手動 (teleop) 時，把自動模式留下的燈效關掉
         RobotModeTriggers.teleop().onTrue(leds.off());
 
+        // joystick.circle().toggleOnTrue(leds.solid(LEDSubsystem.BLUE)); // 恆亮單色
         joystick.circle().toggleOnTrue(leds.breathe(LEDSubsystem.BLUE, 60));    // 呼吸
         joystick.cross().toggleOnTrue(leds.strobe(LEDSubsystem.BLUE, 20));  // 爆閃
         joystick.triangle().toggleOnTrue(leds.rainbow(60));                     // 彩虹
