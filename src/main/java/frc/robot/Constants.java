@@ -26,6 +26,6 @@ public final class Constants {
         public static final int kEndIndex = kOnboardLeds + kStripLength - 1;
 
         /** 亮度 0.0 ~ 1.0，燈條很亮或很耗電時調低。 */
-        public static final double kBrightness = 0.5;
+        public static final double kBrightness = 0.9;
     }
 }

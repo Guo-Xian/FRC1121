@@ -99,11 +99,12 @@ public class RobotContainer {
         // 進入手動 (teleop) 時，把自動模式留下的燈效關掉
         RobotModeTriggers.teleop().onTrue(leds.off());
 
-        // joystick.circle().toggleOnTrue(leds.solid(LEDSubsystem.BLUE)); // 恆亮單色
+        joystick.L1().toggleOnTrue(leds.off()); // OFF
+        joystick.R1().toggleOnTrue(leds.solid(LEDSubsystem.BLUE)); // 恆亮單色
         joystick.circle().toggleOnTrue(leds.breathe(LEDSubsystem.BLUE, 60));    // 呼吸
         joystick.cross().toggleOnTrue(leds.strobe(LEDSubsystem.BLUE, 20));  // 爆閃
-        joystick.triangle().toggleOnTrue(leds.rainbow(60));                     // 彩虹
-        joystick.square().toggleOnTrue(leds.larson(LEDSubsystem.BLUE, 60));   // 跑馬燈
+        // joystick.triangle().toggleOnTrue(leds.rainbow(60));                     // 彩虹
+        // joystick.square().toggleOnTrue(leds.larson(LEDSubsystem.BLUE, 60));   // 跑馬燈
     }
 
     public Command getAutonomousCommand() {
